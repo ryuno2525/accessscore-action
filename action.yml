@@ -1,0 +1,34 @@
+name: 'AccessScore - Website Accessibility Checker'
+description: 'Check your website for ADA/WCAG 2.1 accessibility issues on every PR. Get a score, grade, risk tier, and prioritized fix list.'
+author: 'AccessScore'
+
+branding:
+  icon: 'eye'
+  color: 'blue'
+
+inputs:
+  url:
+    description: 'The website URL to scan for accessibility issues (e.g., https://example.com)'
+    required: true
+  threshold:
+    description: 'Minimum accessibility score (0-100) to pass. Action fails if score is below this.'
+    required: false
+    default: '70'
+  fail-on-violation:
+    description: 'Whether to fail the action when the score is below the threshold.'
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: 'Accessibility score (0-100)'
+  grade:
+    description: 'Letter grade (A/B/C/D/F)'
+  risk-tier:
+    description: 'ADA lawsuit risk tier (LOW/MODERATE/HIGH/CRITICAL)'
+  issues-count:
+    description: 'Total number of accessibility issues found'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
